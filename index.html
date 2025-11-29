@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>حاسبة الأرباح | شركة مصغرة</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Tahoma', sans-serif;
+        background: linear-gradient(135deg, #0a0f24, #10182f, #141f3a);
+        color: #fff;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 420px;
+        background: rgba(255, 255, 255, 0.07);
+        padding: 25px;
+        border-radius: 16px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        border: 1px solid rgba(255,255,255,0.15);
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 15px;
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+    }
+
+    input::placeholder {
+        color: #bbb;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #4c6ef5, #3b5bdb);
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        opacity: 0.85;
+    }
+
+    #result {
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(255,255,255,0.12);
+        border-radius: 10px;
+        font-size: 16px;
+        line-height: 1.6;
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>حاسبة أرباح الشركة</h1>
+
+        <div class="input-group">
+            <label>عدد العمال</label>
+            <input id="workers" type="number" placeholder="مثال: 4">
+        </div>
+
+        <div class="input-group">
+            <label>مجموع أجور العمال</label>
+            <input id="salaries" type="number" placeholder="مثال: 150000">
+        </div>
+
+        <div class="input-group">
+            <label>مجموع السلع المباعة (المداخيل)</label>
+            <input id="sales" type="number" placeholder="مثال: 350000">
+        </div>
+
+        <div class="input-group">
+            <label>نسبة الضرائب (0.15 = 15%)</label>
+            <input id="tax" type="number" placeholder="مثال: 0.15">
+        </div>
+
+        <div class="input-group">
+            <label>مصاريف أخرى (إن وُجدت)</label>
+            <input id="other" type="number" placeholder="مثال: 20000">
+        </div>
+
+        <button onclick="calc()">احسب الآن</button>
+
+        <div id="result"></div>
+    </div>
+
+<script>
+function calc() {
+    let w = Number(document.getElementById("workers").value);
+    let s = Number(document.getElementById("salaries").value);
+    let sales = Number(document.getElementById("sales").value);
+    let tax = Number(document.getElementById("tax").value);
+    let other = Number(document.getElementById("other").value);
+
+    let taxes = sales * tax;
+    let totalExpenses = s + taxes + other;
+    let profit = sales - totalExpenses;
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML = `
+        📌 <strong>النتائج:</strong><br><br>
+        🔹 الضرائب: <strong>${taxes.toFixed(2)}</strong><br>
+        🔹 إجمالي المصاريف: <strong>${totalExpenses.toFixed(2)}</strong><br>
+        🔹 الربح الصافي: <strong style="color:#4cff8f">${profit.toFixed(2)}</strong>
+    `;
+}
+</script>
+
+</body>
+</html>
